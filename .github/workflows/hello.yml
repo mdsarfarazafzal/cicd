@@ -1,0 +1,17 @@
+name: First Pipeline
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+        branches:
+            - main
+concurrency:
+    group: ${{github.workflow}}-${{github.ref}}
+    cancel-in-progress: true
+jobs:
+    greet:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Greeting
+              run: echo "Hello, GitHub Actions!"
